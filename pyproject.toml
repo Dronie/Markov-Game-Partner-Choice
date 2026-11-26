@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["jaxmarl*"]
+
+[project]
+name = "jaxmarl"
+version = "0.0.7"
+description = "Sequential partner choice with IPPO"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+dependencies = [
+  "jax==0.4.38",
+  "jaxlib==0.4.38",
+  "numpy==1.26.4",
+  "flax==0.10.3",
+  "optax==0.2.4",
+  "distrax==0.1.5",
+  "chex==0.1.88",
+  "hydra-core==1.3.2",
+  "omegaconf==2.3.0",
+  "wandb==0.28.1",
+]
+
+[project.optional-dependencies]
+render = ["matplotlib==3.10.0", "Pillow==11.1.0", "pygame==2.6.1"]

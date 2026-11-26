@@ -1,0 +1,88 @@
+"LR": 2.5e-4
+"NUM_ENVS": 16
+"NUM_STEPS": 100
+"TOTAL_TIMESTEPS": 5e6
+"UPDATE_EPOCHS": 4
+"NUM_MINIBATCHES": 4
+"GAMMA": 0.99
+"GAE_LAMBDA": 0.95
+"CLIP_EPS": 0.2
+"ENT_COEF": 0.01
+"VF_COEF": 0.5
+"MAX_GRAD_NORM": 0.5
+"ACTIVATION": "relu"
+"ANNEAL_LR": true
+"SEED": 1
+"NUM_SEEDS": 10
+
+# Z-score rejection options (used only when PARTNERSHIP_MODE is z_score)
+"USE_PROBABILISTIC_REJECTIONS": true
+"PUNISH_Z": -1.0
+"USE_SHAPED_REWARDS": false
+"CUT_OUT_AFTER_FIRST_REJECT": true
+
+# Successful combined rejection method. Disable all three USE_* options below
+# to recover the original Cleanup z-score/rejection calculation.
+"USE_SAME_NEXT_STATE_SCORE": true
+"USE_TEMPORAL_CONFIRMATION": true
+"REJECTION_CONFIRMATION_STEPS": 3
+"MEANINGFUL_REJECTION_Z": -1.0
+"USE_ASYMMETRIC_HARD_BOUNDARY": true
+# Ignore proposed rejections at game timesteps 0-9 and 90-99.
+"IGNORE_EDGE_REJECTIONS": true
+# Preserve each directed pair/environment rejection count but randomly
+# redistribute those rejections across eligible rollout timesteps.
+"RANDOMIZE_REJECTION_TIMING": false
+# Collapse all rejections in a pair/environment rollout to one randomly timed
+# event. The original first rejector is preserved; an originally mutual first
+# rejection remains one event with both directions marked.
+"RANDOMIZE_SINGLE_REJECTION_TIMING": false
+
+# Optional TD-damage gate. This takes precedence over temporal confirmation
+# when enabled and otherwise leaves the combined rejection method unchanged.
+"USE_TD_REJECTION_GATE": true
+"VALUE_DAMAGE_THRESHOLD": -1.0
+"TD_GATE_MIN_SCALE": 1e-4
+
+# Advantage options
+"USE_META_ADVANTAGE": true
+"USE_POP_SIZE_AS_DENOM": true
+# true: one received rejection from an opponent removes one denominator unit;
+# false: each rejected parallel game removes 1 / NUM_ENVS units.
+"REDUCE_DENOM_ON_FIRST_REJECT": false
+"USE_ACCESS_ADVANTAGE": false
+"ACCESS_ADVANTAGE_TEMPERATURE": 1.0
+
+# Rejection metric logging
+"LOG_REJECTIONS_BY_TIMESTEP": true
+"LOG_REJECTIONS_BY_TIMESTEP_EVERY": 10
+# true: retain vectorized training and upload explicit per-seed curves after
+# training; false: use the legacy live callback from every vmapped seed.
+"LOG_VECTORIZED_SEEDS_POST_TRAINING": true
+# Writes one run-specific subdirectory under this location, safe for multiruns.
+"SAVE_BEHAVIOR_DATA": false
+"BEHAVIOR_DATA_DIR": "reports/behavior_data"
+
+# Environment parameters
+"ENV_NAME": "cleanup"
+"ENV_KWARGS":
+  num_inner_steps: 100
+  num_outer_steps: 10
+  cnn: false
+  egocentric: false
+  shared_rewards: false
+  river_dirty_prob: 0.7
+  apple_respawn_denominator: 25.0
+
+# Population and matching parameters. Self-play is never allowed.
+"POP_SIZE": 10
+"PARTNERSHIP_MODE": "z_score"  # z_score, fixed_one, shuffle_one, random_k
+"NUM_PARTNERS": 1          # used by random_k
+"REMATCH_FREQUENCY": 1     # PPO updates; used by shuffle_one and random_k
+
+# W&B parameters
+"WANDB_MODE": "online"
+"ENTITY": ""
+"PROJECT": "jaxmarl-cleanup"
+# Optional explicit run display name; null preserves the generated name.
+"WANDB_RUN_NAME": null
